@@ -475,7 +475,7 @@
     if (ev.complete) {
       const word = w => [...w].map(ch => `<span style="--i:${i++}">${ch}</span>`).join('');
       let i = 0;
-      const gold = ['#ffd45c', '#f5b83d', '#fff1b8', '#ffe39a', '#f7a8c4'];
+      const gold = ['#f7a8c4', '#ee86ac', '#ffd6e6', '#fff', '#ffc6da'];
       const confetti = Array.from({ length: 46 }, (_, k) => `<i style="left:${(k * 37) % 100}%;--d:${(k % 9) * .23}s;--t:${2.4 + (k % 5) * .35}s;--r:${(k * 53) % 360}deg;--x:${(k % 2 ? 1 : -1) * (20 + (k * 13) % 50)}px;background:${gold[k % gold.length]};width:${6 + k % 3 * 2}px;height:${k % 3 ? 12 : 7}px"></i>`).join('');
       q.push({ cls: 'gold', fx: `<div class="confetti" aria-hidden="true">${confetti}</div>`, html: `
       <div class="aw-hero">

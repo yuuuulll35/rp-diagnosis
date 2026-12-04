@@ -386,7 +386,7 @@ textarea::placeholder { color: var(--ink-3); }
 .aw-hero { position: relative; display: grid; place-items: center; height: 200px; margin: 4px -22px 0; }
 .rays {
   position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; margin: -180px 0 0 -180px;
-  background: repeating-conic-gradient(from 0deg, #ffe08a 0 8deg, #fffaf0 8deg 16deg);
+  background: repeating-conic-gradient(from 0deg, #ffc6da 0 8deg, #fffaf3 8deg 16deg);
   -webkit-mask: radial-gradient(circle, #000 12%, rgba(0, 0, 0, .4) 36%, transparent 60%);
           mask: radial-gradient(circle, #000 12%, rgba(0, 0, 0, .4) 36%, transparent 60%);
   animation: spin 14s linear infinite, rays-in .6s ease-out backwards;
@@ -397,15 +397,14 @@ textarea::placeholder { color: var(--ink-3); }
 .aw-big .ln { display: block; }
 .aw-big .ln:last-child { font-size: 34px; margin-top: 14px; }
 .aw-big span span {
-  display: inline-block; color: #ffd45c;
+  display: inline-block; color: #ffa8c8;
   text-shadow: 2.5px 0 var(--plum), -2.5px 0 var(--plum), 0 2.5px var(--plum), 0 -2.5px var(--plum),
     2px 2px var(--plum), -2px -2px var(--plum), 2px -2px var(--plum), -2px 2px var(--plum), 0 6px 0 var(--plum), 0 8px 0 rgba(122, 79, 92, .25);
   animation: letter-in .5s calc(.25s + var(--i) * .06s) cubic-bezier(.3, 1.8, .5, 1) backwards, wave 1.8s calc(1.2s + var(--i) * .08s) ease-in-out infinite;
 }
 @keyframes letter-in { from { opacity: 0; transform: translateY(-30px) scale(.4); } }
 @keyframes wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
-.gold .aw-card { border-color: #c98f2a; }
-.gold .aw-card::before { background: #ffe9a8; border-color: #c98f2a; }
+.gold .aw-card::before { background: var(--pink-l); }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: -1; }
 .confetti i { position: absolute; top: -20px; border-radius: 2px; animation: fall var(--t) var(--d) linear infinite; }
 @keyframes fall {
