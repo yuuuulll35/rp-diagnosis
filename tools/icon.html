@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+* { margin: 0; } body { background: transparent; }
+.i { width: 180px; height: 180px; } #fav { width: 64px; height: 64px; } .i { display: grid; place-items: center; }
+.i svg { width: 100%; height: 100%; display: block; }
+.touch { background: linear-gradient(165deg, #cfeaff, #e8ddff 55%, #ffd3e4); }
+.touch svg { width: 78%; height: 78%; }
+</style></head><body>
+<div class="i" id="fav"></div><div class="i touch" id="touch"></div>
+<script src="../js/sprites.js"></script>
+<script>document.getElementById('fav').innerHTML = Sprites.svg('egg'); document.getElementById('touch').innerHTML = Sprites.svg('egg');</script>
+</body></html>

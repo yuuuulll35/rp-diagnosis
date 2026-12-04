@@ -18,6 +18,7 @@ function page(code, T) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
 <meta name="description" content="${esc(T.sub)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EGG LOG">
