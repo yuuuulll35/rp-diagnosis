@@ -169,6 +169,7 @@
   function introLinks() {
     const l = store.get(); $('#lastBtn').hidden = !(l && Array.isArray(l.s));
     $('#reuseBtn').hidden = !ansStore.get();
+    $('#introSub').hidden = $('#lastBtn').hidden && $('#reuseBtn').hidden;
   }
   introLinks();
 
