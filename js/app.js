@@ -143,7 +143,7 @@
     ['spark', '#bfe3ff', 22, 18, 14], ['heart', '#f7a8c4', 78, 20, 14], ['spark', '#fff', 18, 52, 12], ['star', '#f7a8c4', 80, 72, 14]];
   $('#deco').innerHTML = DECO.map(([n, c, x, y, s], i) => `<span style="left:${x}%;top:${y}%;width:${s}px;animation-delay:${-i * .37}s" class="${i > 7 ? 'wide-only' : ''}">${deco(n, c)}</span>`).join('');
   $('#startBtn').addEventListener('click', () => {
-    const begin = () => { state.qi = 0; state.answers = (ansStore.get() || []).slice(); renderQ(); show('quiz'); };
+    const begin = () => { Object.assign(state, { qi: 0, answers: [], self: null, card: null }); clearStep(2); renderQ(); show('quiz'); };
     let off = false; try { off = localStorage.getItem('egglog-guide-off') === '1'; } catch {}
     if (off) return begin();
     const m = document.createElement('div');
