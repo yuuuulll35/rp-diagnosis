@@ -73,6 +73,7 @@ js/data.js       축 · 유형 · 문항 · OOC 주문서 · 예시 답
 js/sprites.js    픽셀 스프라이트
 js/card.js       저장용 결과 카드(1080×1350 캔버스)
 js/app.js        흐름, OOC 파서, 결과 렌더, 공유·저장
+favicon.png      파비콘 (픽셀 알), apple-touch-icon.png 홈 화면 아이콘
 og/              링크 미리보기 이미지(1200×630)
 s/<코드>/        유형별 공유 페이지(미리보기 태그 후 본 페이지로 이동)
 tools/           og/·s/ 생성기 (서버를 켠 뒤 node tools/make-share.js)
