@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EGG LOG · 채팅 유형 부화실</title>
+<meta name="description" content="나는 어떤 PC로 굴리고 있을까? 자가진단과 채팅 로그로 알아보는 플레이 유형">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EGG LOG">
+<meta property="og:url" content="https://yuuuulll35.github.io/rp-diagnosis/">
+<meta property="og:title" content="EGG LOG">
+<meta property="og:description" content="나는 어떤 PC로 굴리고 있을까? 자가진단과 채팅 로그로 알아보는 플레이 유형">
+<meta property="og:image" content="https://yuuuulll35.github.io/rp-diagnosis/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuuuulll35.github.io/rp-diagnosis/og/default.png">
+<meta name="theme-color" content="#fbf3f4">
+<link rel="preload" href="fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="deco" id="deco" aria-hidden="true"></div>
+
+<main id="app">
+
+  <section class="screen active" id="intro">
+    <div class="wrap">
+      <header class="logo">
+        <p class="logo-ko">채팅 유형 부화실</p>
+        <h1>EGG LOG</h1>
+      </header>
+
+      <div class="card">
+        <div class="holes" aria-hidden="true"></div>
+        <div class="ribbon"><span>오늘의 알</span></div>
+        <div class="frame"><div class="burst"></div><div class="frame-sp egg-bob" id="introEgg"></div></div>
+        <p class="intro-copy">당신의 채팅 로그 속에서<br>알 하나가 자라고 있어요</p>
+        <p class="intro-desc">본인 주장과 로그의 증언을 섞어<br>꼭 닮은 동물 한 마리가 태어나요</p>
+        <ul class="gems lines">
+          <li><b>자가진단 14문항</b><span>본인 주장</span></li>
+          <li><b>OOC 스캔</b><span>채팅 로그의 증언</span></li>
+          <li><b>부화</b><span>두 결과를 섞어 탄생</span></li>
+        </ul>
+      </div>
+      <button class="btn btn-big" id="startBtn">알 품기 시작</button>
+      <button class="link-btn" id="reuseBtn" hidden>지난 자가진단 그대로 쓰기</button>
+      <button class="link-btn" id="lastBtn" hidden>지난 부화 결과 다시 보기</button>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="wrap">
+      <div class="quiz-top">
+        <button class="back-btn" id="backBtn" aria-label="이전 문항"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+        <span class="q-count" id="qCount">1/9</span>
+      </div>
+      <div class="card">
+        <div class="ribbon"><span id="qTag">Q1</span></div>
+        <h2 class="q-text" id="qText"></h2>
+        <div class="options" id="options"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="ooc">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="chip">STEP 2 · OOC 스캔</span>
+        <h2>로그의 증언을 들을 차례</h2>
+        <p>OOC 두 개를 같은 채팅방에 차례로 보내요</p>
+      </div>
+
+      <div class="card ooc-card">
+        <ol class="steps">
+        <li class="step" id="step1">
+          <span class="no">1</span>
+          <div class="step-body">
+            <div class="step-head"><h3>사전 준비</h3></div>
+            <p class="step-d">채팅 로그 전체를 먼저 읽고 분석하게 해요. 보내고 답은 채팅방에서 읽어보세요.</p>
+            <div class="acts">
+              <button class="btn btn-sm" data-copy="0">OOC ① 복사</button>
+            </div>
+            <div class="minor">
+              <button class="link-btn" data-toggle="prompt1" aria-expanded="false">OOC 내용 보기</button>
+            </div>
+            <pre class="prompt-box" id="prompt1" hidden></pre>
+          </div>
+        </li>
+        <li class="step" id="step2">
+          <span class="no">2</span>
+          <div class="step-body">
+            <div class="step-head"><h3>판정 카드</h3></div>
+            <p class="step-d">1번에 이어 같은 채팅방에 보내고 답을 붙여넣어요. 별명·수치·근거 장면을 받아요.</p>
+            <div class="acts">
+              <button class="btn btn-sm" data-copy="1">OOC ② 복사</button>
+              <span class="arrow" aria-hidden="true">→</span>
+              <button class="btn btn-sm sub" data-clip="2">답 붙여넣기</button>
+            </div>
+            <div class="paste" id="paste2" hidden>
+              <textarea id="in2" aria-label="OOC ② 답 직접 입력" placeholder="OOC ②의 답 전체"></textarea>
+              <button class="btn btn-sm sub" id="ok2">확인</button>
+            </div>
+            <div class="done" id="done2" hidden></div>
+            <div class="scan-status" id="msg2" role="status"></div>
+            <div class="minor">
+              <button class="link-btn" data-manual="2">직접 붙여넣기</button>
+              <button class="link-btn" data-toggle="prompt2" aria-expanded="false">OOC 내용 보기</button>
+            </div>
+            <pre class="prompt-box" id="prompt2" hidden></pre>
+          </div>
+        </li>
+        </ol>
+      </div>
+
+      <button class="btn btn-big" id="hatchBtn" disabled>부화시키기</button>
+      <div class="sub-actions">
+        <button class="link-btn" id="exampleBtn">예시 답으로 채워보기</button>
+        <button class="link-btn" id="skipBtn">이대로 부화시키기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="hatch">
+    <div class="wrap hatch-wrap">
+      <div class="card">
+        <div class="ribbon"><span>부화 중</span></div>
+        <div class="frame"><div class="burst"></div><div class="frame-sp hatch-egg" id="hatchEgg"></div></div>
+        <p class="hatch-text" id="hatchText">두근… 두근…</p>
+      </div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="wrap wide">
+      <div class="shared-banner" id="sharedBanner" hidden>
+        친구의 부화 결과를 보고 있어요 <button class="btn btn-sm" id="tryBtn">나도 해보기</button>
+      </div>
+      <div id="resultBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">@gimyunseul92364</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/card.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

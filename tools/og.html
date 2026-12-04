@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face { font-family: 'Galmuri11'; src: url('../fonts/Galmuri11-Bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Pretendard'; src: url('../fonts/PretendardVariable.woff2') format('woff2-variations'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(170deg, #cfeaff 0%, #e6defe 50%, #ffd9e7 100%); font-family: 'Pretendard', sans-serif; color: #5a3743; word-break: keep-all; }
+.card { position: absolute; inset: 52px 64px; background: #fffaf3; border: 5px solid #7a4f5c; border-radius: 44px; display: flex; align-items: center; gap: 56px; padding: 0 64px; }
+.card::before { content: ''; position: absolute; inset: -5px; z-index: -1; background: #fde3ec; border: 5px solid #7a4f5c; border-radius: 44px; transform: rotate(-1.4deg) translate(-6px, 12px); }
+.frame { position: relative; flex: none; width: 300px; height: 300px; border: 5px solid #7a4f5c; border-radius: 40px; background: linear-gradient(165deg, #cfeaff, #e8ddff 55%, #ffd3e4); display: grid; place-items: center; overflow: hidden; }
+.frame svg.burst { position: absolute; width: 92%; height: 92%; }
+.frame .sp { position: relative; width: 74%; }
+.frame .sp svg { display: block; width: 100%; height: auto; }
+.txt { flex: 1; }
+.brand { font: 700 26px 'Galmuri11'; color: #ee86ac; letter-spacing: .04em; }
+.kicker { font: 700 28px 'Pretendard'; color: #ee86ac; margin-top: 26px; }
+.name { font: 700 64px/1.18 'Galmuri11'; color: #7a4f5c; margin-top: 8px; }
+.sub { font: 500 28px/1.55 'Pretendard'; color: #8a6a73; margin-top: 22px; text-wrap: balance; }
+.home .name { font-size: 96px; margin-top: 0; }
+.home .sub { font-size: 32px; margin-top: 26px; }
+.spark { position: absolute; fill: #fff; }
+</style>
+</head>
+<body>
+<svg class="spark" style="left:26px;top:20px;width:44px" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+<svg class="spark" style="right:22px;bottom:18px;width:38px;fill:#f7a8c4" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg>
+<div class="card" id="card"></div>
+<script src="../js/data.js"></script>
+<script src="../js/sprites.js"></script>
+<script>
+  const code = new URLSearchParams(location.search).get('t');
+  const burst = (() => { let p = ''; for (let i = 0; i < 24; i++) { const a = Math.PI * i / 12 - Math.PI / 2, r = i % 2 ? 36 : 50; p += `${50 + Math.cos(a) * r},${50 + Math.sin(a) * r} `; } return `<svg class="burst" viewBox="0 0 100 100"><polygon points="${p}" fill="#ffe39a"/></svg>`; })();
+  const frame = (sp) => `<div class="frame">${burst}<div class="sp">${Sprites.svg(sp)}</div></div>`;
+  const T = TYPES[code];
+  document.getElementById('card').innerHTML = T
+    ? `${frame(T.sprite)}<div class="txt"><p class="brand">EGG LOG</p><p class="kicker">${T.creature}</p><h1 class="name">${T.name}</h1><p class="sub">${T.sub}</p></div>`
+    : `${frame('egg')}<div class="txt home"><h1 class="name">EGG LOG</h1><p class="sub">나는 어떤 PC로 굴리고 있을까?<br>자가진단과 채팅 로그로 알아보는 플레이 유형</p></div>`;
+  document.fonts.ready.then(() => document.body.dataset.ready = '1');
+</script>
+</body>
+</html>
