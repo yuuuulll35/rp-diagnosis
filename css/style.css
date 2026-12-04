@@ -128,9 +128,11 @@ p, li, .opt span { text-wrap: pretty; }
 .link-btn { font: 600 12.5px var(--tx); background: none; border: 0; color: var(--ink-2); padding: 10px 4px; min-height: 44px; transition: color .15s; }
 .link-btn:hover { color: var(--plum); }
 .minor .link-btn, .done-acts .link-btn, .scan-status .link-btn { color: var(--plum); font-weight: 700; text-decoration: underline; text-decoration-color: var(--pink-line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-#intro .link-btn { display: block; margin: 10px auto 0; }
-#intro .link-btn[hidden] { display: none; }
-#intro .link-btn + .link-btn { margin-top: 0; }
+.intro-sub { display: flex; gap: 10px; margin: 16px 6px 0; }
+.intro-sub[hidden], .intro-sub .btn[hidden] { display: none; }
+.intro-sub .btn { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 8px 6px; font-size: 13px; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; }
+@media (max-width: 380px) { .intro-sub .btn { font-size: 12px; } }
+@media (max-width: 340px) { .intro-sub { gap: 8px; } .intro-sub .btn { font-size: 11.5px; padding-inline: 2px; letter-spacing: -.04em; } }
 .sub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 8px; }
 
 .intro-copy { font: 700 17px/1.55 var(--tx); text-align: center; margin: 26px 0 8px; color: var(--plum); }
