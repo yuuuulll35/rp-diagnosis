@@ -416,9 +416,12 @@ textarea::placeholder { color: var(--ink-3); }
 .shot { padding: 16px 16px 10px; width: min(360px, 100%); }
 .shot-img { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 14px; margin-bottom: 16px; }
 .shot-close { display: block; margin: 4px auto 0; }
+.guide::before { display: none; }
 .guide .aw-t { margin-top: 6px; }
 .no-again { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; font: 600 13px var(--tx); color: var(--ink-2); cursor: pointer; }
-.no-again input { width: 16px; height: 16px; margin: 0; accent-color: var(--pink-d); cursor: pointer; }
+.no-again input { appearance: none; -webkit-appearance: none; flex: none; width: 17px; height: 17px; margin: 0; border: 2px solid var(--pink-d); border-radius: 5px; background: #fff center / 12px no-repeat; cursor: pointer; }
+.no-again input:checked { background-color: var(--pink-d); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.no-again input:focus-visible { outline: 2px solid var(--pink-d); outline-offset: 2px; }
 
 .foot { position: relative; z-index: 1; text-align: center; padding: 34px 0 30px; }
 .foot { font: 700 12px var(--tx); color: var(--plum); }
