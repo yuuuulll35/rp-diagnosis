@@ -516,18 +516,15 @@
     } catch {}
     if (!blob) { toast('이미지를 만들지 못했어요'); return; }
     const url = URL.createObjectURL(blob), name = `egg-log-${o.T.no}.png`;
-    const file = new File([blob], name, { type: 'image/png' });
-    const canShare = matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] });
     const m = document.createElement('div');
     m.className = 'award'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="card aw-card shot">
       <img class="shot-img" src="${url}" alt="${esc(o.T.name)} 결과 이미지">
-      <button class="btn btn-big aw-ok">${canShare ? '저장·공유' : '저장하기'}</button>
+      <button class="btn btn-big aw-ok">저장하기</button>
       <button class="link-btn shot-close">닫기</button></div>`;
     document.body.appendChild(m);
     const close = () => { m.remove(); URL.revokeObjectURL(url); };
-    m.querySelector('.aw-ok').addEventListener('click', async () => {
-      if (canShare) { try { await navigator.share({ files: [file], title: 'EGG LOG' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    m.querySelector('.aw-ok').addEventListener('click', () => {
       const l = document.createElement('a'); l.href = url; l.download = name;
       document.body.appendChild(l); l.click(); l.remove();
       toast('저장했어요');
